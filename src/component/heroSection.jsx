@@ -1,13 +1,28 @@
 import profile from '../assets/profile.png'
 import ScrollScramble from './ScrollScramble'
+import GradientASCII from '../../components/GradientASCII'
 import '../css/heroSection.css'
 
 const roleTexts = ['FULLSTACK', 'UI/UX ']
 const devTexts = ['Developer','DESIGNER']
+const heroColors = ['#0a3f82', '#1269cc', '#6d9ac7', '#51eefc']
 
 const HeroSection = () => {
   return (
     <section id="heroSection" className="hero-section">
+      {/* Interactive Gradient ASCII Background */}
+      <GradientASCII
+        colors={heroColors}
+        shape="horizon"
+        glyphOpacity={0.55}
+        gradientOpacity={0.85}
+        density={0.75}
+        glow={0.15}
+        speed={0.8}
+        className="hero-ascii-bg"
+        aria-hidden="true"
+      />
+
       <div className="hero-layout">
 
         {/* 1. KIRI: ROLE FULLSTACK DEV (Vertikal di tengah) */}

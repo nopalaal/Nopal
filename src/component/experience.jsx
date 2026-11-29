@@ -5,92 +5,74 @@ import '../css/experience.css'
 // =========================================================================
 const workExperiences = [
   {
-    id: 1,
-    initials: 'TS',
-    role: 'Fullstack Web Developer',
-    company: 'Tech Solutions Inc.',
-    type: 'Full-time',
-    period: '2023 - Present',
-    location: 'Jakarta, Indonesia • Remote',
-    isCurrent: true,
-    description: 'Led the architecture and development of large-scale web applications, integrating modern frontends with resilient backend services.',
+  
+    role: 'Robotics Engineer',
+    company: 'PT. Megah Alam Semesta',
+    type: 'Intern',
+    period: ' Sep. 2022 - Dec. 2022',
+    location: 'Jakarta, Indonesia',
     responsibilities: [
-      'Built REST APIs and microservices using Node.js, Express, and PostgreSQL.',
-      'Developed responsive, interactive user interfaces with React and Next.js.',
-      'Optimized web performance, improving Core Web Vitals scores by 35%.'
+    'Developed an obstacle avoidance robot car using distance sensors to detect and avoid nearby objects.',
+    'Developed a line following robot car using infrared (IR) sensors to detect black line paths.',
+    'Implemented and tested sensor-based robotic control systems.'
     ],
-    skills: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Docker']
+    skills: ['Arduino', 'C', 'Robotic', 'Sensor' ]
   },
   {
-    id: 2,
-    initials: 'DC',
-    role: 'Frontend Developer',
-    company: 'Digital Creative Studio',
-    type: 'Contract',
-    period: '2022 - 2023',
-    location: 'Bandung, Indonesia • Hybrid',
-    isCurrent: false,
+    role: 'FullStack Developer',
+    company: 'Energon Bintang Mulia',
+    type: 'Freelance',
+    period: 'Aug. 2025 - Feb. 2026',
+    location: 'Jakarta, Indonesia • Remote',
     description: 'Translated UI/UX concepts and designs into interactive web interfaces with a strong focus on smooth user experience.',
     responsibilities: [
-      'Converted Figma designs into pixel-perfect, reusable React components.',
-      'Integrated third-party APIs and managed application state with Redux Toolkit.',
-      'Improved client web accessibility (a11y) and SEO scores to 95+.'
+     'Designed and developed a responsive company profile website with an integrated product catalog.',
+      'Developed backend authentication system for admin login.',
+      'Implemented admin dashboard functionality to manage and display products on the website.',
+     'Integrated frontend and backend components to ensure seamless product management and presentation.'
     ],
-    skills: ['React', 'JavaScript', 'Redux', 'Figma', 'REST API']
+    skills: ['React', 'JavaScript', 'Supabase', 'Figma', 'REST API', 'NodeJS']
   }
 ]
 
 const orgExperiences = [
   {
-    id: 1,
-    initials: 'BM',
-    role: 'Head of Technology Division',
-    company: 'BEM Faculty of Computer Science',
+    role: 'Creative',
+    company: 'Himpunan Mahasiswa Informatika',
     type: 'Organization',
-    period: '2022 - 2023',
-    location: 'XYZ University • On-site',
-    isCurrent: false,
-    description: 'Led the technology division in managing and developing campus digital platforms and student organization initiatives.',
+    period: '2025 - 2026',
+    location: 'Universitas Multimedia Nusantara',
     responsibilities: [
-      'Developed the official BEM website featuring event schedules, news, and online forms.',
-      'Mentored division members in modern design tools and web development workflows.',
-      'Coordinated across divisions to deliver technical support for events and digital media.'
+       'Created and edited visual content, including promotional images and videos for social media.',
+      'Assisted in planning and designing the organization website interface.',
+      'Coordinated an organizational work program, overseeing team activities and execution.'
     ],
-    skills: ['Leadership', 'Web Development', 'Figma', 'Project Management']
+    skills: ['Leadership', 'Design', 'Figma', 'Project Management','Editing']
   },
   {
-    id: 2,
-    initials: 'GD',
-    role: 'Active Member',
-    company: 'Google Developer Student Club',
-    type: 'Community',
-    period: '2021 - 2022',
-    location: 'XYZ University • Hybrid',
-    isCurrent: false,
-    description: 'Actively contributed to the campus developer community through workshops, hackathons, and cross-major collaborative projects.',
-    responsibilities: [
-      'Attended and facilitated workshops on React, Firebase, and Cloud fundamentals.',
-      'Participated in internal hackathons and built working application prototypes.',
-      'Supported event documentation and community outreach across social platforms.'
+    role: 'Coordinator Documantation',
+    company: 'UMN Programming Club',
+    type: 'Organization',
+    period: '2025 - 2026',
+    location: 'Universitas Multimedia Nusantara',
+      responsibilities: [
+      ' Coordinated documentation team members and assigned tasks during organizational activities.',
+      'Managed photo and video editing for organizational documentation.',
+      'Oversaw documentation production to ensure consistent visual quality and timely delivery.'
     ],
-    skills: ['React', 'Firebase', 'Teamwork', 'Public Speaking']
+    skills: ['Leadership', 'Project Management', 'Editing']
   }
 ]
 
-const ExperienceBox = ({ title, items, variant }) => (
+const ExperienceBox = ({ title, items }) => (
   <div className="exp-box">
     <div className="exp-box-header">
       <h3 className="exp-box-title">{title}</h3>
-      <span className="exp-box-count">{items.length}</span>
     </div>
 
     <div className="exp-list">
       {items.map((exp) => (
         <article key={exp.id} className="exp-item">
-          <div className={`exp-emblem exp-emblem--${variant}`} aria-hidden="true">
-            {exp.initials}
-          </div>
-
           <div className="exp-item-content">
             <div className="exp-item-top">
               <h4 className="exp-role">{exp.role}</h4>
@@ -144,12 +126,10 @@ const Experience = () => {
           <ExperienceBox
             title="Work Experience"
             items={workExperiences}
-            variant="work"
           />
           <ExperienceBox
             title="Organization Experience"
             items={orgExperiences}
-            variant="org"
           />
         </div>
 

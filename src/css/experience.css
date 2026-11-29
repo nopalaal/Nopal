@@ -81,15 +81,6 @@
   line-height: 1;
 }
 
-.exp-box-count {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--palette-primary-blue, #1269cc);
-  background: rgba(18, 105, 204, 0.08);
-  padding: 4px 11px;
-  border-radius: 9999px;
-}
-
 /* ==========================================================================
    LIST ITEM DI DALAM KOTAK
    ========================================================================== */
@@ -99,9 +90,6 @@
 }
 
 .exp-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
   padding: 20px 0;
   border-bottom: 1px solid #f1f5f9;
 }
@@ -115,34 +103,7 @@
   border-bottom: none;
 }
 
-/* Emblem Inisial ala Logo Perusahaan di LinkedIn */
-.exp-emblem {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display, 'Bebas Neue', sans-serif);
-  font-size: 1.25rem;
-  letter-spacing: 1px;
-  margin-top: 2px;
-}
-
-.exp-emblem--work {
-  background: rgba(18, 105, 204, 0.1);
-  color: var(--palette-primary-blue, #1269cc);
-  border: 1px solid rgba(18, 105, 204, 0.2);
-}
-
-.exp-emblem--org {
-  background: #f1f5f9;
-  color: #334155;
-  border: 1px solid #e2e8f0;
-}
-
-/* Konten Kanan */
+/* Konten */
 .exp-item-content {
   flex: 1;
   min-width: 0;
@@ -251,15 +212,5 @@
 
   .exp-box {
     padding: 22px 20px;
-  }
-
-  .exp-item {
-    gap: 12px;
-  }
-
-  .exp-emblem {
-    width: 40px;
-    height: 40px;
-    font-size: 1.05rem;
   }
 }

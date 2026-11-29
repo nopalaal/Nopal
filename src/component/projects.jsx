@@ -90,11 +90,6 @@ const Projects = () => {
           </div>
 
           <div className="projects-header-right">
-            <div className="projects-counter" aria-live="polite">
-              <span className="counter-current">0{activeIndex + 1}</span>
-              <span className="counter-sep">/</span>
-              <span className="counter-total">0{total}</span>
-            </div>
             <p className="projects-subtitle">
               Use the left or right buttons to switch projects. Click the card to open the live site.
             </p>

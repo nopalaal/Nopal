@@ -33,7 +33,7 @@ const Navbar = () => {
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#experience">EXPERIENCE</a></li>
           <li><a href="#works">WORKS</a></li>
-          <li><a href="#contact">CONTACT US</a></li>
+          <li><a href="#contact">CONTACT ME</a></li>
         </ul>
 
         {/* Call-to-action button */}

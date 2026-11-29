@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import TextScramble from '@twistezo/react-text-scramble'
+import { createTextScramble } from '@twistezo/react-text-scramble'
 
 /**
- * Triggers @twistezo/react-text-scramble when the element scrolls into view.
- * Respects prefers-reduced-motion by rendering static text.
+ * Triggers @twistezo/react-text-scramble (via createTextScramble) when the element
+ * scrolls into view. Avoids the package's pre-built jsxDEV wrapper in production builds.
  */
 const ScrollScramble = ({
   texts,
@@ -50,18 +50,25 @@ const ScrollScramble = ({
     return () => observer.disconnect()
   }, [hasEntered])
 
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || !hasEntered || prefersReducedMotion) return
+
+    const animator = createTextScramble(el, {
+      texts,
+      letterSpeed,
+      nextLetterSpeed,
+      pauseTime,
+    })
+
+    return () => {
+      animator.destroy()
+    }
+  }, [hasEntered, prefersReducedMotion, texts, letterSpeed, nextLetterSpeed, pauseTime])
+
   return (
     <span ref={containerRef} className={className}>
-      {hasEntered && !prefersReducedMotion ? (
-        <TextScramble
-          texts={texts}
-          letterSpeed={letterSpeed}
-          nextLetterSpeed={nextLetterSpeed}
-          pauseTime={pauseTime}
-        />
-      ) : (
-        texts[0]
-      )}
+      {texts[0]}
     </span>
   )
 }

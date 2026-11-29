@@ -1,0 +1,278 @@
+/* ==========================================================================
+   HERO SECTION - PURE TEXT & TYPOGRAPHY LAYOUT (NO BOXES / NO CARDS)
+   ========================================================================== */
+
+.hero-section {
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  padding: 64px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Gradient bawah menyatu halus ke section berikutnya */
+  background: linear-gradient(
+    to bottom,
+    var(--bg-hero, #1269cc) 0%,
+    var(--bg-hero, #1269cc) 90%,
+    var(--bg-main, #eef4ff) 100%
+  );
+  color: var(--text-hero, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section .code-comment-tag {
+  color: var(--accent-cyan, #51eefc);
+  opacity: 0.95;
+  font-size: 0.82rem;
+}
+
+/* 3-Column Layout: Left (Role), Center (Portrait), Right (Social & About) */
+.hero-layout {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   1. KIRI: ROLE FULLSTACK DEV (Vertikal di tengah)
+   -------------------------------------------------------------------------- */
+.hero-col-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-role-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.role-title {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3.5rem, 5.5vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  color: var(--text-main, #ffffff);
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+}
+
+.role-line {
+  display: block;
+}
+
+.role-accent {
+  color: var(--accent-cyan, #51eefc);
+}
+
+.role-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 360px;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   2. TENGAH: FOTO PORTRAIT (Tegak di tengah tanpa kotak)
+   -------------------------------------------------------------------------- */
+.hero-col-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo {
+  max-height: clamp(380px, 66vh, 600px);
+  max-width: 100%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  /* Memudarkan bagian bawah foto agar menyatu halus tanpa garis potong */
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  transition: transform 0.4s ease;
+}
+
+.hero-photo:hover {
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   3. KANAN: STACKED (Sosmed di atas, About di bawah)
+   -------------------------------------------------------------------------- */
+.hero-col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Kanan Atas: Sosmed */
+.hero-social-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-heading {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  color: var(--text-main, #ffffff);
+  text-transform: uppercase;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main, #ffffff);
+  transition: all 0.25s ease;
+}
+
+.social-icon-btn:hover {
+  background: var(--accent-cyan, #51eefc);
+  color: var(--palette-dark, #303030);
+  border-color: var(--accent-cyan, #51eefc);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(81, 238, 252, 0.35);
+}
+
+.social-subtext {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  max-width: 320px;
+  line-height: 1.45;
+}
+
+/* Kanan Bawah: Hi blabla about */
+.hero-about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-greeting {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  letter-spacing: 1.5px;
+  color: var(--text-main, #ffffff);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.about-paragraph {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  max-width: 380px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .hero-section {
+    padding: 64px 30px;
+  }
+
+  .hero-layout {
+    gap: 24px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  .hero-section {
+    height: auto;
+    min-height: auto;
+    padding: 96px 24px 60px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .hero-col-left {
+    align-items: center;
+    order: 2;
+    padding-bottom: 0;
+  }
+
+  .role-title {
+    align-items: center;
+  }
+
+  .role-subtitle {
+    max-width: 100%;
+  }
+
+  .hero-col-center {
+    order: 1;
+    align-self: center;
+  }
+
+  .hero-photo {
+    max-height: 440px;
+  }
+
+  .hero-col-right {
+    order: 3;
+    gap: 30px;
+    padding: 0;
+    align-items: center;
+  }
+
+  .hero-social-section {
+    align-items: center;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .hero-about-section {
+    align-items: center;
+  }
+
+  .about-paragraph {
+    max-width: 100%;
+  }
+}

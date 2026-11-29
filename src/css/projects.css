@@ -1,0 +1,391 @@
+/* ==========================================================================
+   PROJECTS — SINGLE-FOCUS LOOPING CAROUSEL
+   Alasan layout: menampilkan 1 proyek utama pada satu waktu agar fokus dan
+   mudah dipindai, dengan tombol kiri/kanan yang melakukan loop tak terbatas.
+   ENERGY 2 / RHYTHM 2 / MOTION 2
+   ========================================================================== */
+
+.projects-section {
+  width: 100%;
+  background: var(--bg-main, #eef4ff);
+  padding: 90px 0 110px;
+}
+
+.projects-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER ASIMETRIS
+   -------------------------------------------------------------------------- */
+.projects-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.projects-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.projects-title {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  letter-spacing: 1.5px;
+  color: var(--text-main, #1e293b);
+  line-height: 0.95;
+}
+
+.highlight-text {
+  color: var(--palette-primary-blue, #1269cc);
+}
+
+.projects-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.projects-counter {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--text-main, #1e293b);
+}
+
+.counter-current {
+  color: var(--palette-primary-blue, #1269cc);
+}
+
+.counter-sep {
+  margin: 0 4px;
+  color: #94a3b8;
+}
+
+.counter-total {
+  color: #64748b;
+}
+
+.projects-subtitle {
+  max-width: 320px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   STAGE CAROUSEL: [Prev] [Viewport 1 Slide] [Next]
+   -------------------------------------------------------------------------- */
+.projects-stage {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  outline: none;
+}
+
+.projects-stage:focus-visible {
+  outline: 2px solid var(--palette-primary-blue, #1269cc);
+  outline-offset: 8px;
+  border-radius: 20px;
+}
+
+.carousel-nav-btn {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: var(--text-main, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.carousel-nav-btn:hover {
+  background: var(--palette-primary-blue, #1269cc);
+  border-color: var(--palette-primary-blue, #1269cc);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.carousel-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.carousel-nav-btn:focus-visible {
+  outline: 2px solid var(--palette-primary-blue, #1269cc);
+  outline-offset: 3px;
+}
+
+/* Viewport & Track */
+.projects-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.projects-slider-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-slider-track {
+    transition: none;
+  }
+}
+
+.project-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   SPOTLIGHT CARD: 2 zona horizontal (thumbnail kiri, detail kanan)
+   -------------------------------------------------------------------------- */
+.project-spotlight-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-spotlight-card:hover {
+  border-color: var(--palette-primary-blue, #1269cc);
+  box-shadow: 0 16px 38px -10px rgba(18, 105, 204, 0.16);
+}
+
+.project-spotlight-card:focus-visible {
+  outline: 2px solid var(--palette-primary-blue, #1269cc);
+  outline-offset: -3px;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.project-spotlight-card:hover .project-img {
+  transform: scale(1.03);
+}
+
+/* Detail Kanan */
+.project-body {
+  padding: 36px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.project-index {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 1.05rem;
+  color: var(--palette-primary-blue, #1269cc);
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.project-meta .project-category::before,
+.project-meta .project-year::before {
+  content: '/';
+  margin-right: 10px;
+  color: #cbd5e1;
+}
+
+.project-name {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  letter-spacing: 0.6px;
+  color: var(--text-main, #1e293b);
+  line-height: 1.05;
+  transition: color 0.2s ease;
+}
+
+.project-spotlight-card:hover .project-name {
+  color: var(--palette-primary-blue, #1269cc);
+}
+
+.project-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.stack-item {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.project-visit-label {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--palette-primary-blue, #1269cc);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   DOTS INDICATOR
+   -------------------------------------------------------------------------- */
+.projects-controls-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.projects-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.project-dot:hover {
+  background: #94a3b8;
+}
+
+.project-dot.active {
+  width: 28px;
+  background: var(--palette-primary-blue, #1269cc);
+}
+
+.project-dot:focus-visible {
+  outline: 2px solid var(--palette-primary-blue, #1269cc);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .project-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-thumb {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-body {
+    padding: 26px 26px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-section {
+    padding: 64px 0 84px;
+  }
+
+  .projects-container {
+    padding: 0 20px;
+  }
+
+  .projects-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .projects-header-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .projects-subtitle {
+    max-width: 100%;
+  }
+
+  .projects-stage {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .projects-viewport {
+    order: 1;
+    flex: 0 0 100%;
+  }
+
+  .carousel-nav-prev {
+    order: 2;
+  }
+
+  .carousel-nav-next {
+    order: 3;
+  }
+
+  .project-body {
+    padding: 22px 20px 24px;
+  }
+}

@@ -1,0 +1,133 @@
+/* ==========================================================================
+   CONTACT — 2 tombol langsung, bersih, tidak ada dekorasi berlebih
+   ENERGY 2 / RHYTHM 2 / MOTION 2
+   ========================================================================== */
+
+/* Dark background: sinyal jelas bahwa ini akhir halaman, kontras dari body putih */
+.contact-section {
+  background: #0f172a;
+  width: 100%;
+  padding: 100px 40px 60px;
+}
+
+/* Center layout: konten ini satu blok tunggal, tidak butuh grid */
+.contact-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Code comment tag — warna disesuaikan untuk dark bg */
+.contact-tag {
+  color: #51eefc !important;
+  opacity: 0.75;
+  margin-bottom: 20px;
+}
+
+/* Heading: Bebas Neue besar, konsisten dengan sections lain */
+.contact-heading {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: #f8fafc;
+  margin-bottom: 52px;
+}
+
+/* Accent: biru brand, bukan warna baru */
+.contact-heading-accent {
+  color: var(--palette-primary-blue, #1269cc);
+}
+
+/* Row tombol: dua tombol sejajar, tidak terlalu rapat */
+.contact-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Base tombol: ukuran nyaman, 44px minimum tinggi untuk touch target (R-03) */
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 32px;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+}
+
+.contact-btn:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+/* Focus ring untuk keyboard nav (R-32) */
+.contact-btn:focus-visible {
+  outline: 2px solid #51eefc;
+  outline-offset: 3px;
+}
+
+/* WhatsApp: solid hijau brand WA — beda dari biru agar priority channel terlihat */
+.btn-wa {
+  background: #25D366;
+  color: #fff;
+  border: 2px solid transparent;
+}
+
+.btn-wa:hover {
+  background: #1db954;
+}
+
+/* Email: outline biru brand — secondary action, beda treatment dari WA */
+.btn-email {
+  background: transparent;
+  color: #f8fafc;
+  border: 2px solid rgba(248, 250, 252, 0.3);
+}
+
+.btn-email:hover {
+  border-color: var(--palette-primary-blue, #1269cc);
+  color: #fff;
+}
+
+/* Copyright: minimal, tidak minta perhatian */
+.contact-copyright {
+  margin-top: 72px;
+  font-size: 0.8rem;
+  color: #475569;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .contact-section {
+    padding: 72px 24px 48px;
+  }
+
+  .contact-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Tombol full-width di mobile agar tap target lebih mudah */
+  .contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

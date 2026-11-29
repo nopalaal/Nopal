@@ -1,0 +1,258 @@
+/* ==========================================================================
+   ABOUT SECTION - 3-COLUMN REFERENCE LAYOUT (WHITE THEME)
+   ========================================================================== */
+
+.about-section {
+  width: 100%;
+  /* Lanjutkan tone dari hero fade — about mulai dengan wash yang sama */
+  background-color: var(--bg-main, #eef4ff);
+  color: var(--text-main, #1e293b);
+  padding: 100px 40px 100px;
+  position: relative;
+}
+
+.about-container {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER (TAG & DISPLAY HEADING)
+   -------------------------------------------------------------------------- */
+.about-top-header {
+  margin-bottom: 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.code-comment-tag {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.84rem;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.about-display-heading {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3rem, 5.5vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: 1.5px;
+  color: var(--text-main, #1e293b);
+  text-transform: uppercase;
+}
+
+.heading-sub {
+  color: var(--palette-primary-blue, #1269cc);
+}
+
+/* --------------------------------------------------------------------------
+   3-COLUMN LAYOUT GRID (MATCHING REFERENCE IMAGE)
+   -------------------------------------------------------------------------- */
+.about-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.25fr) minmax(280px, 1.1fr) minmax(260px, 0.95fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* Highlight Pills inside Paragraphs */
+.text-highlight-pill {
+  background: rgba(18, 105, 204, 0.1);
+  color: var(--palette-primary-blue, #1269cc);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid rgba(18, 105, 204, 0.2);
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Column 1: Primary Paragraph & Download CV */
+.about-col-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-text-lead {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: #334155;
+  font-weight: 400;
+}
+
+.about-cv-wrapper {
+  margin-top: 4px;
+}
+
+.btn-download-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  color: var(--text-main, #1e293b);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+
+.btn-download-cv:hover {
+  background: var(--palette-primary-blue, #1269cc);
+  color: #ffffff;
+  border-color: var(--palette-primary-blue, #1269cc);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(18, 105, 204, 0.25);
+}
+
+.btn-download-cv svg {
+  transition: transform 0.25s ease;
+}
+
+.btn-download-cv:hover svg {
+  transform: translateY(2px);
+}
+
+/* Column 2: Secondary Paragraph */
+.about-col-secondary {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-text-secondary {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: #334155;
+  font-weight: 400;
+}
+
+/* Column 3: Portrait Card with Follow Me bar */
+.about-col-photo {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-portrait-card {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-portrait-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -6px rgba(18, 105, 204, 0.15);
+  border-color: rgba(18, 105, 204, 0.35);
+}
+
+.portrait-img-box {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  background: #f1f5f9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.about-portrait-card:hover .portrait-photo {
+  transform: scale(1.04);
+}
+
+/* Bottom Bar: Follow me + Socials */
+.portrait-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.follow-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.4px;
+}
+
+.follow-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.follow-social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.follow-social-icons a:hover {
+  color: var(--palette-primary-blue, #1269cc);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .about-layout-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .about-col-photo {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .about-portrait-card {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 720px) {
+  .about-section {
+    padding: 60px 20px 80px;
+  }
+
+  .about-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-display-heading {
+    font-size: 2.8rem;
+  }
+
+  .about-col-photo {
+    justify-content: flex-start;
+  }
+
+  .about-portrait-card {
+    max-width: 100%;
+  }
+}

@@ -1,4 +1,7 @@
+import ScrollScramble from './ScrollScramble'
 import '../css/contact.css'
+
+const contactTexts = ['GET IN TOUCH.', "LET'S BUILD."]
 
 // =========================================================================
 // CONTACT DATA — update with your WhatsApp number and email address
@@ -19,7 +22,7 @@ const Contact = () => {
         {/* Main heading */}
         <h2 className="contact-heading">
           HAVE A PROJECT?<br />
-          <span className="contact-heading-accent">GET IN TOUCH.</span>
+          <ScrollScramble texts={contactTexts} className="contact-heading-accent" />
         </h2>
 
         {/* 2 direct buttons: WhatsApp and Email */}

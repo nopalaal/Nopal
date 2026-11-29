@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import ScrollScramble from './ScrollScramble'
 import '../css/projects.css'
+
+const projectTexts = ['PROJECTS', 'CASE STUDIES']
 
 // Replace with your real project data
 const myProjects = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
+    title: 'LeafOver',
     category: 'Full Stack',
     year: '2024',
     description: 'An online storefront with payment gateway integration, cart management, product catalog, and a real-time admin dashboard.',
@@ -15,7 +18,7 @@ const myProjects = [
   },
   {
     id: 2,
-    title: 'Task Management System',
+    title: 'Energon Bintang Mulia',
     category: 'Web App',
     year: '2024',
     description: 'A team collaboration app featuring a drag-and-drop kanban board, deadline tracker, and real-time notifications.',
@@ -25,7 +28,7 @@ const myProjects = [
   },
   {
     id: 3,
-    title: 'Financial Analytics Dashboard',
+    title: 'Mudjarap',
     category: 'Frontend',
     year: '2023',
     description: 'A financial analytics dashboard with interactive charts, transaction summaries, and full dark mode support.',
@@ -35,7 +38,7 @@ const myProjects = [
   },
   {
     id: 4,
-    title: 'Cloud File Storage',
+    title: 'Forgotten Chronicle',
     category: 'Full Stack',
     year: '2023',
     description: 'A private cloud file storage service with multi-file upload, file encryption, and secure shareable link generation.',
@@ -85,13 +88,13 @@ const Projects = () => {
             <span className="code-comment-tag">&lt;!-- Selected works --&gt;</span>
             <h2 className="projects-title">
               SELECTED<br />
-              <span className="highlight-text">PROJECTS</span>
+              <ScrollScramble texts={projectTexts} className="highlight-text" />
             </h2>
           </div>
 
           <div className="projects-header-right">
             <p className="projects-subtitle">
-              Use the left or right buttons to switch projects. Click the card to open the live site.
+              Selected web applications and interfaces. Browse with the arrows and open any project to view it live.
             </p>
           </div>
         </div>
@@ -147,24 +150,31 @@ const Projects = () => {
 
                     {/* Details Right */}
                     <div className="project-body">
-                      <div className="project-meta">
-                        <span className="project-index">0{idx + 1}</span>
-                        <span className="project-category">{project.category}</span>
-                        <span className="project-year">{project.year}</span>
+                      <div className="project-body-top">
+                        <div className="project-meta">
+                          <span className="project-category">{project.category}</span>
+                          <span className="project-year">{project.year}</span>
+                        </div>
+
+                        <h3 className="project-name">{project.title}</h3>
+                        <p className="project-desc">{project.description}</p>
                       </div>
 
-                      <h3 className="project-name">{project.title}</h3>
-                      <p className="project-desc">{project.description}</p>
+                      <div className="project-body-footer">
+                        <div className="project-stack">
+                          {project.tech.map((t) => (
+                            <span key={t} className="stack-item">{t}</span>
+                          ))}
+                        </div>
 
-                      <div className="project-stack">
-                        {project.tech.map((t) => (
-                          <span key={t} className="stack-item">{t}</span>
-                        ))}
+                        <span className="project-visit-label">
+                          <span>Open Live Site</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                          </svg>
+                        </span>
                       </div>
-
-                      <span className="project-visit-label">
-                        View project ↗
-                      </span>
                     </div>
                   </a>
                 </div>

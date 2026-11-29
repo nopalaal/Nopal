@@ -1,4 +1,7 @@
+import ScrollScramble from './ScrollScramble'
 import '../css/about.css'
+
+const aboutTexts = ['Creative Core', 'Code & Design']
 
 // Replace with your real education background
 const educationList = [
@@ -28,7 +31,7 @@ const About = () => {
           <span className="code-comment-tag">&lt;!-- About me section --&gt;</span>
           <h2 className="about-display-heading">
             Inside My<br />
-            <span className="heading-sub">Creative Core</span>
+            <ScrollScramble texts={aboutTexts} className="heading-sub" />
           </h2>
         </div>
 

@@ -1,4 +1,7 @@
+import ScrollScramble from './ScrollScramble'
 import '../css/experience.css'
+
+const experienceTexts = ['EXPERIENCE', 'CAREER PATH']
 
 // =========================================================================
 // EXPERIENCE DATA — 2 Work Experiences & 2 Organization Experiences
@@ -24,7 +27,6 @@ const workExperiences = [
     type: 'Freelance',
     period: 'Aug. 2025 - Feb. 2026',
     location: 'Jakarta, Indonesia • Remote',
-    description: 'Translated UI/UX concepts and designs into interactive web interfaces with a strong focus on smooth user experience.',
     responsibilities: [
      'Designed and developed a responsive company profile website with an integrated product catalog.',
       'Developed backend authentication system for admin login.',
@@ -115,7 +117,7 @@ const Experience = () => {
         <div className="experience-header">
           <span className="code-comment-tag">&lt;!-- Career &amp; Experience section --&gt;</span>
           <h2 className="experience-title">
-            WORK <span className="highlight-text">EXPERIENCE</span>
+            WORK <ScrollScramble texts={experienceTexts} className="highlight-text" />
           </h2>
           <p className="experience-subtitle">
             A summary of my professional work experience and organizational involvement that shaped how I build products.
